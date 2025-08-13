@@ -1,0 +1,44 @@
+{% extends 'Vitrine/base.html' %}
+{% load static %}
+
+{% block title %}Nos Services | Neide Shop{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">Nos Services</h2>
+    <div class="row gy-5">
+
+      <!-- 🚚 Livraison Express -->
+      <div class="col-md-4 text-center">
+        <img src="{% static 'images/livraison-express.jpg' %}" alt="Livraison Express"
+             class="img-fluid rounded shadow mb-3" style="height: 350px; width: 100%; object-fit: cover;">
+        <h5 class="mt-3">Livraison Express</h5>
+        <p class="text-muted px-3">Recevez vos commandes en 48h partout au pays, avec suivi en temps réel.</p>
+      </div>
+
+      <!-- 🧠 Conseils Personnalisés -->
+      <div class="col-md-4 text-center">
+        <img src="{% static 'images/conseil-personnalise.jpg' %}" alt="Conseils Personnalisés"
+             class="img-fluid rounded shadow mb-3" style="height: 350px; width: 100%; object-fit: cover;">
+        <h5 class="mt-3">Conseils Personnalisés</h5>
+        <p class="text-muted px-3">Notre équipe vous aide à choisir le produit parfait, selon votre style et vos besoins.</p>
+      </div>
+
+       <!-- 🎁 Emballage Premium -->
+      <div class="col-md-4 text-center">
+        <img src="{% static 'images/emballage-premium.jpg' %}" alt="Emballage Premium"
+             class="img-fluid rounded shadow mb-3" style="height: 350px; width: 100%; object-fit: cover;">
+        <h5 class="mt-3">Emballage Premium</h5>
+        <p class="text-muted px-3">Chaque commande est préparée avec soin et élégance, idéale pour offrir ou se faire plaisir.</p>
+      </div>
+
+    </div>
+
+    <!-- 📩 Bouton de contact -->
+    <div class="text-center mt-5">
+      <a href="/contact/" class="btn btn-outline-dark btn-lg px-4">Contactez-nous</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

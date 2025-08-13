@@ -1,0 +1,77 @@
+{% extends 'Vitrine/base.html' %}
+{% load static %}
+
+{% block title %}Accueil | Neide Shop{% endblock %}
+
+{% block content %}
+
+<!-- 🖼 Section Hero -->
+<section class="position-relative" style="height: 100vh;">
+  <img src="{% static 'images/hero.jpg' %}" alt="Bienvenue chez Neide Shop"
+       class="w-100 h-100 object-fit-cover" style="filter: brightness(60%);">
+  <div class="position-absolute top-50 start-50 translate-middle text-center text-white">
+    <h1 class="display-3 fw-bold">Bienvenue chez Neide Shop</h1>
+    <p class="lead">Élégance, authenticité, et modernité</p>
+    <a href="/produits/" class="btn btn-light btn-lg mt-3">Découvrir nos produits</a>
+  </div>
+</section>
+
+<!-- 🛍 Présentation -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 text-center">
+        <h2 class="mb-4">L'univers Neide Shop</h2>
+        <p class="lead text-muted">
+          Neide Shop met en valeur le style et la culture à travers une sélection soignée de produits.
+           Chaque article est pensé pour célébrer l’élégance et l'authenticité dans la vie quotidienne.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 📦 Nos Catégories -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="text-center mb-5">Nos catégories</h2>
+    <div class="row g-4">
+
+      <!-- Catégorie 1 -->
+      <div class="col-md-4 text-center">
+        <img src="{% static 'images/categorie-vetements.jpg' %}" alt="Vêtements"
+             class="img-fluid rounded shadow" style="height: 220px; object-fit: cover;">
+        <h5 class="mt-3">Vêtements</h5>
+      </div>
+
+      <!-- Catégorie 2 -->
+      <div class="col-md-4 text-center">
+        <img src="{% static 'images/categorie-accessoires.jpg' %}" alt="Accessoires"
+             class="img-fluid rounded shadow" style="height: 220px; object-fit: cover;">
+        <h5 class="mt-3">Accessoires</h5>
+      </div>
+            <!-- Catégorie 3 -->
+      <div class="col-md-4 text-center">
+        <img src="{% static 'images/categorie-beaute.jpg' %}" alt="Beauté"
+             class="img-fluid rounded shadow" style="height: 220px; object-fit: cover;">
+        <h5 class="mt-3">Beauté</h5>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 📣 Appel à l'action -->
+<section class="py-5 bg-dark text-white text-center">
+  <div class="container">
+    <h2 class="mb-4">Prêt à découvrir votre prochain coup de cœur?</h2>
+    <a href="/produits/" class="btn btn-outline-light btn-lg">Parcourir la boutique</a>
+  </div>
+</section>
+
+<!-- 🔻 Footer -->
+<footer class="bg-dark text-white text-center py-3">
+  <p class="mb-0">© 2025 Neide Shop — Tous droits réservés</p>
+</footer>
+
+{% endblock %}

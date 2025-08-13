@@ -1,0 +1,80 @@
+{% extends 'Vitrine/base.html' %}
+{% load static %}
+{% load custom_tags %}
+
+{% block title %}Mon Panier{% endblock %}
+
+{% block content %}
+
+{% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert alert-success text-center fade-message">
+        {{ message}}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<section class="py-5">
+  <div class="container">
+    <h2 class="text-center mb-4">🛒 Votre Panier</h2>
+
+    {% if articles %}
+      <table class="table table-bordered text-center align-middle">
+        <thead>
+          <tr>
+            <th>Produit</th>
+            <th>Description</th>
+            <th>Prix</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for article in articles %}
+
+          <tr>
+  <td>{{ article.nom}}</td>
+  <td>{{ article.description}}</td>
+  <td>{{ article.prix}} $</td>
+  <td>
+    <form action="{% url 'ajouter_au_panier' article.id %}" method="post" style="display:inline-block;">
+      {% csrf_token %}
+      <button class="btn btn-success btn-sm">+</button>
+    </form>
+
+    <form action="{% url 'retirer_du_panier' article.id %}" method="post" style="display:inline-block;">
+      {% csrf_token %}
+      <button class="btn btn-warning btn-sm">–</button>
+    </form>
+
+    <form action="{% url 'retirer_du_panier' article.id %}" method="post" style="display:inline-block;">
+      {% csrf_token %}
+      <button class="btn btn-danger btn-sm">Retirer</button>
+    </form>
+
+    <span class="badge bg-info text-dark ms-2">x{{ article.quantite}}</span>
+  </td>
+</tr>
+
+
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr class="table-info fw-bold">
+            <td colspan="2">Total</td>
+            <td colspan="2">
+              {{ total}} $
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+      <div class="text-center mt-4">
+        <a href="/contact/" class="btn btn-success">Finaliser l’achat</a>
+      </div>
+    {% else %}
+      <p class="text-center">Votre panier est vide.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

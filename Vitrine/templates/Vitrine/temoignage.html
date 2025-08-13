@@ -1,0 +1,63 @@
+{% extends 'Vitrine/base.html' %}
+{% load static %}
+
+{% block title %}Témoignages | Neide Shop{% endblock %}
+
+{% block content %}
+
+<!-- 🖼 En-tête avec image et texte superposé -->
+<section class="position-relative text-white" style="height: 500px;">
+  <img src="{% static 'images/livraison-ngoyo.jpg' %}" alt="Livraison Neide Shop à Ngoyo"
+       class="w-100 h-100 object-fit-cover" style="filter: brightness(65%);">
+  <div class="position-absolute top-50 start-50 translate-middle text-center px-3">
+    <h1 class="display-5 fw-bold">Ils ont testé, ils ont adoré ❤</h1>
+    <p class="lead">
+      Chez Neide Shop, chaque avis compte. Découvrez les retours authentiques de nos clients
+      à travers l’Afrique et rejoignez une communauté de consommateurs satisfaits.
+    </p>
+    
+  </div>
+</section>
+
+<!-- 📣 Section Témoignages -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">Ce que nos clients disent</h2>
+    <div class="row justify-content-center">
+
+      <!-- Témoignage 1 -->
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body text-center">
+            <img src="{% static 'images/client1.jpg' %}" class="rounded-circle mb-3" width="100" height="100" alt="Client 1">
+            <h5 class="mb-1">Sarah M.</h5>
+            <p class="text-muted small">Abidjan</p>
+            <p>"Service impeccable ! Livraison rapide, produits de qualité."</p>
+            <div class="text-warning fs-5">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Témoignage 2 -->
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body text-center">
+            <img src="{% static 'images/client3.jpg' %}" class="rounded-circle mb-3" width="100" height="100" alt="Client 2">
+            <h5 class="mb-1">Michel D.</h5>
+            <p class="text-muted small">Dakar</p>
+            <p>"Je suis très satisfait. Service courtois et pro."</p>
+            <div class="text-warning fs-5">★★★★★</div>
+          </div>
+        </div>
+         </div>
+
+    </div>
+
+    <!-- Bouton Appel à témoignage -->
+    <div class="text-center mt-4">
+      <a href="/formulaire/" class="btn btn-light btn-lg mt-3">💌 Témoigner maintenant</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

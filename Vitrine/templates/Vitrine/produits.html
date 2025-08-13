@@ -1,0 +1,45 @@
+{% extends 'Vitrine/base.html' %}
+{% load static %}
+{% load custom_tags %}
+
+
+{% block title %}Boutique | Neide Shop{% endblock %}
+
+{% block content %}
+
+<section class="py-5"> 
+  <div class="container">
+    <h2 class="text-center mb-5">Nos Produits</h2>
+    <div class="row g-4">
+
+      {% for produit in produits %}
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <img src="{% static produit.image %}" alt="{{ produit.nom}}" class="img-fluid" loading="lazy">
+      <div class="card-body text-center">
+        <h5 class="card-title">{{ produit.nom}}</h5>
+        <p class="card-text">{{ produit.description}}</p>
+        <p class="fw-bold text-success">{{ produit.prix}} $</p>
+        <div class="d-flex justify-content-center gap-2 mb-2">
+          <a href="/contact/" class="btn btn-outline-success btn-sm">
+            <i class="fas fa-shopping-cart"></i> Acheter
+          </a>
+         <form action="{% url 'ajouter_au_panier' produit.id %}" method="post">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-success">Mettre dans le panier</button>
+    </form>
+
+         </a>
+         
+        </div>
+        <a href="{% url 'produit_detail' produit.id %}" class="btn btn-primary btn-sm">Voir détails</a>
+      </div>
+    </div>
+  </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+{% endblock %}
+

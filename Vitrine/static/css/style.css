@@ -1,0 +1,70 @@
+css
+body {
+  background-color: #f4f6f8;
+}
+.card {
+  transition: transform 0.3s;
+}
+.card:hover {
+  transform: scale(1.03);
+}
+
+body {
+  background: #ffffff; /* fond blanc pur */
+  color: #000000;       /* texte noir pour bonne lisibilité */
+}
+
+/* Image de fond pleine page */
+.hero-image {
+  background-image: url("../images/accueil4.jpg");
+  background-size: cover;         /* étire l’image sans distorsion */
+  background-position: center;    /* bien centrée */
+  background-repeat: no-repeat;   /* évite les répétitions */
+  height: 100vh;                  /* occupe toute la hauteur de la fenêtre */
+  width: 100%;                    /* prend toute la largeur */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+.hero-image {
+    background-position: top center;
+}
+}
+
+.produit-img {
+  height: 250px;
+  object-fit: cover;
+}
+
+
+.hero {
+  height: 90vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  text-align: center;
+}
+
+.carousel-fade.carousel-item {
+  transition: opacity 1s ease-in-out;
+}
+

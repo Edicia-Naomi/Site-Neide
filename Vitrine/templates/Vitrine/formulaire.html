@@ -1,0 +1,59 @@
+{% extends 'Vitrine/base.html' %}
+{% load static %}
+
+{% block title %}Espace Client | Neide Shop{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <h2 class="text-center mb-5">Espace Client</h2>
+    <div class="row align-items-center">
+
+      <!-- 📸 Image d’ambiance -->
+      <div class="col-md-6 text-center mb-4 mb-md-0">
+        <img src="{% static 'images/espace-client.jpg' %}" alt="Client heureux avec son colis Neide Shop"
+             class="img-fluid rounded shadow" style="max-height: 350px; object-fit: cover;">
+      </div>
+
+      <!-- 🔐 Formulaire d'inscription -->
+      <div class="col-md-6">
+        <h4 class="mb-4">Créer un compte</h4>
+        <form method="POST" action="/register/">
+          {% csrf_token %}
+          <div class="mb-3">
+            <input type="text" class="form-control" name="username" placeholder="Nom d'utilisateur" required>
+          </div>
+          <div class="mb-3">
+            <input type="email" class="form-control" name="email" placeholder="E-mail" required>
+          </div>
+           <div class="mb-3">
+            <input type="password" class="form-control" name="password1" placeholder="Mot de passe" required>
+          </div>
+          <div class="mb-4">
+            <input type="password" class="form-control" name="password2" placeholder="Confirmer le mot de passe" required>
+          </div>
+          <button type="submit" class="btn btn-success w-100">Créer mon compte</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 🔑 Bloc Connexion -->
+    <div class="row justify-content-center mt-5">
+      <div class="col-md-6">
+        <h4 class="mb-4 text-center">Déjà inscrit? Connectez-vous</h4>
+        <form method="POST" action="/login/">
+          {% csrf_token %}
+          <div class="mb-3">
+            <input type="text" class="form-control" name="username" placeholder="Nom d'utilisateur ou E-mail" required>
+          </div>
+          <div class="mb-4">
+            <input type="password" class="form-control" name="password" placeholder="Mot de passe" required>
+          </div>
+          <button type="submit" class="btn btn-outline-dark w-100">Se connecter</button>
+        </form>
+          </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

@@ -1,0 +1,52 @@
+{% extends 'Vitrine/base.html' %}
+{% load static %}
+
+{% block title %}Contactez-nous | Neide Shop{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <h2 class="text-center mb-5">Contactez-nous</h2>
+    <div class="row align-items-start">
+
+      <!-- 🖼 Image de contact -->
+      <div class="col-md-5 mb-4 mb-md-0 text-center">
+        <img src="{% static 'images/contact.jpg' %}" alt="Service client Neide Shop"
+             class="img-fluid rounded shadow" style="max-height: 400px; object-fit: cover;">
+      </div>
+
+      <!-- 📩 Formulaire -->
+      <div class="col-md-7">
+        <form method="POST" action="/contact/">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="nom" class="form-label">Nom</label>
+            <input type="text" class="form-control" id="nom" name="nom" placeholder="Votre nom" required>
+          </div>
+            <div class="mb-3">
+            <label for="email" class="form-label">Adresse e-mail</label>
+            <input type="email" class="form-control" id="email" name="email" placeholder="exemple@neideshop.com" required>
+          </div>
+          <div class="mb-3">
+            <label for="message" class="form-label">Message</label>
+            <textarea class="form-control" id="message" name="message" rows="5" placeholder="Votre message..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Envoyer</button>
+        </form>
+
+        <hr class="my-4">
+
+        <!-- 📞 Coordonnées -->
+        <div class="text-center">
+          <p><strong>Email:</strong> ediciamassalo@gmail.com</p>
+          <p><strong>Téléphone:</strong> ‪+242 06 708 80 59‬</p>
+          <p><strong>Adresse:</strong> Makayabou Zephyrin</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+
+
